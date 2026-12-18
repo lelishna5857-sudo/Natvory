@@ -611,3 +611,29 @@ h1:after {
     linear-gradient(black 80%, transparent);
   mask-composite: intersect;
 }
+#join .gold {
+  margin-top: 24px;
+}
+.amount {
+  font-size: 20px;
+  font-weight: bold;
+  color: #08503e;
+  margin: 12px 0 20px;
+}
+.sprig {
+  position: absolute;
+  top: -1cqw;
+  width: clamp(72px, 12cqw, 210px);
+  pointer-events: none;
+  mask-image: radial-gradient(ellipse at 90% 49%, black 46%, transparent 73%);
+}
+.sprig.start {
+  left: 0;
+  transform: scaleX(-1);
+}
+.sprig.end {
+  right: 0;
+}
+.days {
+  position: relative;
+}

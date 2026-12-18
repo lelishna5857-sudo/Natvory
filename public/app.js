@@ -23,8 +23,15 @@ const icon = (i = 0) =>
 const resp = await (await fetch("/api/products/natvori-2027")).json();
 let d = resp.content;
 const key = "natvori27-draft";
-if ((panel || location.search === "?draft") && localStorage.getItem(key))
+if ((panel || location.search === "?draft") && localStorage.getItem(key)) {
   d = JSON.parse(localStorage.getItem(key));
+  if (
+    d.price === 7000 &&
+    resp.content.price === 6990 &&
+    !localStorage.getItem(key + "-price-v2")
+  )
+    d.price = 6990;
+}
 const price = () => Number(d.price).toLocaleString("ru") + " ₽";
 const docs = {
   privacy: "Политика конфиденциальности",
@@ -74,6 +81,10 @@ function render() {
               p;
             break;
           case "program":
+            h =
+              pic(730, 18, 79, 71, "sprig start") +
+              h +
+              pic(730, 18, 79, 71, "sprig end");
             h += `<div class="days">${o.items.map(([date, t, desc], i) => `<button data-day="${i}">${icon()}<strong>${e(date)}</strong>${e(t)}</button>`).join("")}</div>`;
             break;
           case "format":
@@ -114,7 +125,7 @@ function render() {
               .join("");
             break;
           case "join":
-            h += p + "<strong>" + price() + "</strong>" + b;
+            h += p + b;
             break;
           default:
             h += img(o) + p + b;
@@ -161,7 +172,7 @@ main.onclick = (ev) => {
 function register() {
   let live = resp.live && !panel && location.search !== "?draft";
   show(
-    `<h2>Регистрация</h2>НаТвори свой Новый год — 2027<form><label>Имя<input required autocomplete="given-name" maxlength="80" name="person"></label><label>Электронная почта<input type="email" required maxlength="200" name="email" autocomplete="email"></label>${Object.keys(
+    `<h2>Регистрация</h2>НаТвори свой Новый год — 2027<p class="amount">Стоимость участия · ${price()}</p><form><label>Имя<input required autocomplete="given-name" maxlength="80" name="person"></label><label>Электронная почта<input type="email" required maxlength="200" name="email" autocomplete="email"></label>${Object.keys(
       docs,
     )
       .map(
@@ -174,7 +185,7 @@ function register() {
       )
       .join(
         "",
-      )}<label><input type="checkbox" required name="offer"> Принимаю условия оферты</label><label><input type="checkbox" required name="consent"> Даю согласие на обработку персональных данных</label><button class="gold" ${live ? "" : "disabled"}>Перейти к оплате · ${price()}</button><p role="status">${live ? "Оплата на странице Т-Банка" : "Продажи пока закрыты. Данные не отправляются."}</p></form>`,
+      )}<label><input type="checkbox" required name="offer"> Принимаю условия оферты</label><label><input type="checkbox" required name="consent"> Даю согласие на обработку персональных данных</label><button class="gold" ${live ? "" : "disabled"}>Перейти к оплате</button><p role="status">${live ? "Оплата на странице Т-Банка" : "Продажи пока закрыты. Данные не отправляются."}</p></form>`,
   );
   $("form").onsubmit = async (ev) => {
     ev.preventDefault();
@@ -244,6 +255,7 @@ if (panel) {
       i.rows = Math.min(10, Math.ceil(i.value.length / 30) + 1);
       i.oninput = () => {
         obj[k] = k === "price" ? Number(i.value) : i.value;
+        if (k === "price") localStorage.setItem(key + "-price-v2", "1");
         save();
       };
       l.append(i);
