@@ -1,0 +1,613 @@
+@font-face {
+  font-family: CG;
+  src: url(/fonts/cormorant-garamond-cyrillic-500-normal.woff2);
+}
+@font-face {
+  font-family: CG;
+  src: url(/fonts/cormorant-garamond-latin-500-normal.woff2);
+  unicode-range: U+0000-00FF;
+}
+@font-face {
+  font-family: M;
+  src: url(/sans/manrope-cyrillic-500-normal.woff2);
+}
+@font-face {
+  font-family: M;
+  src: url(/sans/manrope-latin-500-normal.woff2);
+  unicode-range: U+0000-00FF;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  color: #282117;
+  background: #fbf1e4;
+  font:
+    16px/1.55 M,
+    Arial,
+    sans-serif;
+  overflow-wrap: anywhere;
+}
+main {
+  container-type: inline-size;
+  min-width: 0;
+}
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+button {
+  border: none;
+  background: none;
+  cursor: pointer;
+  padding: 0;
+}
+button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+summary {
+  cursor: pointer;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+a:hover,
+button:hover {
+  filter: brightness(1.13);
+  text-decoration: underline;
+}
+h1,
+h2,
+p,
+blockquote,
+footer {
+  white-space: pre-line;
+}
+h1,
+h2,
+blockquote,
+.gold,
+.date,
+header,
+.days button,
+#join strong {
+  font:
+    500 clamp(30px, 3.3cqw, 65px)/1.07 CG,
+    Georgia,
+    serif;
+  margin: 0;
+}
+h2 {
+  letter-spacing: -0.03em;
+}
+p {
+  margin: 1em 0 0;
+}
+section,
+footer {
+  position: relative;
+  text-align: center;
+  padding: 5cqw 10%;
+  background: radial-gradient(ellipse, #fff9ef, #f3e5d3);
+  overflow: hidden;
+}
+.pic {
+  display: block;
+  overflow: hidden;
+}
+section > img {
+  max-width: 90%;
+  max-height: 500px;
+}
+#hero {
+  background:
+    radial-gradient(ellipse at 78% 78%, #123d31, transparent 50%), #041f1b;
+  color: #fff4db;
+  text-align: left;
+  padding: 8cqw 0 4cqw;
+  min-height: 57cqw;
+}
+header {
+  position: absolute;
+  z-index: 2;
+  inset: 0 0 auto;
+  padding: 1.55cqw 5.2%;
+  display: flex;
+  justify-content: space-between;
+  font-size: clamp(23px, 2.4cqw, 52px);
+  align-items: center;
+  background: linear-gradient(#041e19aa, transparent);
+}
+header small,
+nav {
+  display: flex;
+  gap: 2.8cqw;
+  font:
+    clamp(12px, 1.35cqw, 25px)/1.5 M,
+    sans-serif;
+}
+header small {
+  font-size: clamp(10px, 1.05cqw, 22px);
+  letter-spacing: 0.04em;
+}
+.portrait,
+.pine,
+.lights,
+.left,
+.right {
+  position: absolute;
+  pointer-events: none;
+}
+.portrait {
+  inset: 4cqw auto 0 0;
+  width: 46%;
+  mask-image:
+    linear-gradient(90deg, black 80%, transparent),
+    linear-gradient(transparent, black 6%);
+  mask-composite: intersect;
+}
+.portrait > * {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.pine {
+  width: 20%;
+  right: 0;
+  top: 4cqw;
+  mask-image: radial-gradient(ellipse at 90% 49%, black 46%, transparent 73%);
+}
+.lights {
+  width: 16%;
+  right: 0;
+  bottom: 0;
+  mask-image: radial-gradient(
+    ellipse at right bottom,
+    black 42%,
+    transparent 72%
+  );
+}
+.copy {
+  position: relative;
+  margin-left: 50%;
+  width: 45%;
+}
+h1 {
+  font-size: 6.25cqw;
+  line-height: 0.86;
+  letter-spacing: -0.03em;
+  color: #ffdf9e;
+  margin-left: -6cqw;
+  width: 38cqw;
+  text-align: center;
+  text-shadow: 0 1px 12px #86612355;
+}
+h1:after {
+  content: "✦";
+  position: absolute;
+  left: 23cqw;
+  top: 11.5cqw;
+  color: #fff8cc;
+  font-size: 4cqw;
+  text-shadow:
+    0 0 7px white,
+    0 0 18px #ffa322,
+    0 0 35px orange;
+}
+h1:before {
+  content: "";
+  position: absolute;
+  left: 13cqw;
+  top: 12cqw;
+  width: 12cqw;
+  height: 8cqw;
+  border-bottom: 3px solid #ffdf97;
+  border-radius: 50%;
+  transform: rotate(-21deg);
+  filter: drop-shadow(0 1px 5px orange);
+}
+.copy p,
+.date {
+  font:
+    500 2.22cqw/1.12 CG,
+    Georgia,
+    serif;
+  margin: 2.4cqw 0 0;
+}
+.date {
+  display: flex;
+  align-items: center;
+  gap: 1cqw;
+  margin: 2cqw 0;
+  color: #ffe9bc;
+}
+.date svg {
+  width: 2.3cqw;
+  height: auto;
+}
+.gold {
+  background: linear-gradient(165deg, #ffe4a0, #dda04c 70%, #f6c875);
+  border-radius: 100px;
+  padding: 0.77em 1.65em;
+  color: #251908;
+  font-size: clamp(19px, 1.94cqw, 38px);
+  font-weight: bold;
+  box-shadow:
+    inset 0 1px #ffefc0,
+    0 6px 22px #8f620e24;
+}
+.gold span {
+  margin-left: 0.5em;
+}
+#intro {
+  padding: 3.3cqw 18%;
+}
+#intro h2 {
+  font-size: clamp(27px, 2.85cqw, 60px);
+}
+#intro p {
+  max-width: 43em;
+  margin: 1.2em auto 0;
+}
+.left,
+.right {
+  top: 0;
+  height: 100%;
+  max-width: 21%;
+  left: 0;
+  mask-image: linear-gradient(90deg, black 55%, transparent);
+}
+.right {
+  right: 0;
+  left: auto;
+  mask-image: linear-gradient(-90deg, black 65%, transparent);
+}
+#program,
+#join,
+footer {
+  color: #fff3d9;
+  background:
+    radial-gradient(ellipse at bottom right, #48522a, transparent 33%),
+    radial-gradient(ellipse at top left, #0c4737, transparent 49%), #032920;
+}
+#program {
+  padding: 2.6cqw 5% 3.4cqw;
+}
+.days {
+  display: flex;
+  gap: 1.7cqw;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 2cqw;
+}
+.days button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45em;
+  flex: 1 1 14%;
+  max-width: 24%;
+  border: 1px solid #91c2a277;
+  border-radius: 16px;
+  padding: 1.6cqw 1cqw;
+  font-size: clamp(20px, 2cqw, 39px);
+  background: #12513b44;
+  box-shadow: inset 0 0 18px #81d29619;
+  justify-content: center;
+}
+.days button:last-child,
+.days button:hover {
+  border-color: #f7d084;
+  box-shadow:
+    0 0 25px #fbc05466,
+    inset 0 0 20px #fbc05455;
+}
+.days svg,
+.days strong {
+  color: #ffdc95;
+}
+.days strong {
+  font-size: 0.95em;
+}
+#format,
+#about,
+footer {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  text-align: left;
+  padding: 4cqw 7% 4cqw 14%;
+  gap: 5%;
+}
+#format .left {
+  width: 14%;
+}
+#format > div + div,
+#about > div + div {
+  border-left: 1px solid #b5885544;
+  padding-left: 4cqw;
+}
+#format h2,
+#about h2 {
+  font-size: clamp(28px, 2.8cqw, 60px);
+}
+ul {
+  padding: 0;
+  list-style: none;
+}
+li {
+  display: flex;
+  gap: 14px;
+  margin: 0.7em 0;
+}
+li svg,
+b {
+  flex: none;
+  color: #976421;
+}
+#about {
+  padding: 4cqw 6%;
+  background: #f6e8d5;
+}
+.bio {
+  display: flex;
+  gap: 6%;
+  align-items: center;
+}
+.bio > *:first-child {
+  width: 39%;
+  flex: none;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  object-fit: cover;
+}
+blockquote {
+  font-size: clamp(23px, 2.3cqw, 42px);
+  font-style: italic;
+  line-height: 1.2;
+  margin-bottom: 1em;
+}
+details {
+  border-bottom: 1px solid #b5885566;
+  text-align: left;
+  padding: 16px 0;
+}
+#faq h2 {
+  margin-bottom: 25px;
+}
+#faq details {
+  max-width: 850px;
+  margin: auto;
+}
+summary {
+  font-weight: bold;
+}
+#join strong {
+  display: block;
+  margin: 25px;
+}
+footer {
+  background: #031e18;
+  padding: 3cqw 7%;
+  font-size: 14px;
+}
+footer button {
+  display: block;
+  text-align: left;
+  margin-bottom: 0.6em;
+  text-decoration: underline;
+}
+dialog {
+  background: #fff8ed;
+  border: 0;
+  width: min(94%, 525px);
+  padding: 40px 26px;
+  color: inherit;
+  border-radius: 20px;
+}
+dialog::backdrop {
+  background: #011911bc;
+}
+dialog h2 {
+  font-size: 36px;
+  margin-bottom: 18px;
+}
+dialog .gold {
+  margin-top: 22px;
+  font-size: 21px;
+}
+.close {
+  position: absolute;
+  right: 14px;
+  top: 3px;
+  font-size: 28px;
+}
+label {
+  display: block;
+  margin: 12px 0;
+}
+input:not([type="checkbox"]),
+textarea {
+  width: 100%;
+  border: 1px solid #958362;
+  border-radius: 6px;
+  padding: 9px;
+  background: white;
+}
+body:has(aside) {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+}
+aside {
+  height: 100vh;
+  overflow: auto;
+  position: sticky;
+  top: 0;
+  padding: 16px;
+  background: white;
+  font-size: 14px;
+}
+aside button {
+  border-radius: 6px;
+  padding: 8px;
+  margin: 5px 3px;
+  background: #06382a;
+  color: white;
+}
+@container (max-width:850px) {
+  #format,
+  #about {
+    padding: 40px 6%;
+    display: block;
+  }
+  #format .left {
+    display: none;
+  }
+  #format > div + div,
+  #about > div + div {
+    border: none;
+    padding: 22px 0 0;
+  }
+  .days button {
+    flex-basis: 30%;
+    max-width: 46%;
+    padding: 20px 10px;
+  }
+  .gold {
+    font-size: 18px;
+  }
+  .copy p,
+  .date {
+    font-size: 21px;
+  }
+  .portrait {
+    width: 49%;
+  }
+  #intro {
+    padding: 40px 12%;
+  }
+  .right,
+  .left {
+    height: auto;
+    max-width: 13%;
+    top: auto;
+    bottom: 0;
+  }
+}
+@container (max-width:650px) {
+  header {
+    position: relative;
+    display: block;
+    padding: 18px 5%;
+  }
+  nav {
+    justify-content: space-between;
+    margin-top: 14px;
+  }
+  .pine {
+    width: 36%;
+    top: 0;
+  }
+  .portrait {
+    inset: 106px 0 auto;
+    width: 62%;
+    height: 74cqw;
+  }
+  .copy {
+    margin: 0;
+    width: 100%;
+    text-align: center;
+    padding: 0 4% 32px;
+  }
+  #hero {
+    padding: 0;
+  }
+  h1 {
+    margin: 0 0 0 48%;
+    font-size: 8.3cqw;
+    width: 52%;
+    height: 74cqw;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 0.98;
+    text-shadow: 0 1px 6px #002219;
+  }
+  h1:before,
+  h1:after {
+    display: none;
+  }
+  .date {
+    justify-content: center;
+    margin: 20px;
+  }
+  .date svg {
+    width: 21px;
+  }
+  .copy p {
+    margin-top: 15px;
+    font-size: 23px;
+  }
+  .lights {
+    bottom: 22%;
+    width: 26%;
+  }
+  .portrait {
+    mask-image:
+      linear-gradient(90deg, black 69%, transparent),
+      linear-gradient(transparent, black 5%, black 90%, transparent);
+  }
+  section,
+  #intro,
+  #program,
+  footer {
+    padding: 36px 6%;
+  }
+  #intro p {
+    padding: 0 7%;
+  }
+  .days {
+    gap: 12px;
+    margin-top: 24px;
+  }
+  .days button {
+    flex-basis: 44%;
+    max-width: 100%;
+  }
+  footer {
+    display: block;
+  }
+  .bio {
+    font-size: 14px;
+  }
+}
+@media (max-width: 780px) {
+  body:has(aside) {
+    display: block;
+  }
+  aside {
+    max-height: 38vh;
+    z-index: 4;
+  }
+  section {
+    scroll-margin: 38vh;
+  }
+}
+h1:before {
+  left: 16cqw;
+  top: 11.5cqw;
+}
+h1:after {
+  left: 26cqw;
+  top: 11.3cqw;
+}
+.lights {
+  mask-image:
+    radial-gradient(ellipse at right bottom, black 38%, transparent 71%),
+    linear-gradient(black 80%, transparent);
+  mask-composite: intersect;
+}
