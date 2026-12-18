@@ -30,7 +30,7 @@ test("registration, payment verification and idempotent email", async (t) => {
     if (u.startsWith(url)) return original(u, o);
     assert.equal(u, "https://securepay.tinkoff.ru/v2/Init");
     init = JSON.parse(o.body);
-    assert.equal(init.Amount, 699000);
+    assert.equal(init.Amount, 700000);
     return Response.json({
       ...init,
       PaymentId: "1234",
@@ -71,7 +71,7 @@ test("registration, payment verification and idempotent email", async (t) => {
   );
   const notify = {
     TerminalKey: "demo",
-    Amount: 699000,
+    Amount: 700000,
     OrderId: init.OrderId,
     Success: true,
     PaymentId: "1234",

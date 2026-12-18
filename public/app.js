@@ -26,11 +26,11 @@ const key = "natvori27-draft";
 if ((panel || location.search === "?draft") && localStorage.getItem(key)) {
   d = JSON.parse(localStorage.getItem(key));
   if (
-    d.price === 7000 &&
-    resp.content.price === 6990 &&
-    !localStorage.getItem(key + "-price-v2")
+    d.price === 6990 &&
+    resp.content.price === 7000 &&
+    !localStorage.getItem(key + "-price-v3")
   )
-    d.price = 6990;
+    d.price = 7000;
 }
 const price = () => Number(d.price).toLocaleString("ru") + " ₽";
 const docs = {
@@ -255,7 +255,7 @@ if (panel) {
       i.rows = Math.min(10, Math.ceil(i.value.length / 30) + 1);
       i.oninput = () => {
         obj[k] = k === "price" ? Number(i.value) : i.value;
-        if (k === "price") localStorage.setItem(key + "-price-v2", "1");
+        if (k === "price") localStorage.setItem(key + "-price-v3", "1");
         save();
       };
       l.append(i);
